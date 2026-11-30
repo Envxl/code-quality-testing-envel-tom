@@ -6,6 +6,7 @@
     "start": "tsx src/server.ts",
     "dev": "nodemon --exec tsx src/server.ts",
     "test": "jest --runInBand --coverage --passWithNoTests",
+    "test:ci": "jest --runInBand --coverage=false --passWithNoTests",
     "test:watch": "jest --watch",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit -p tsconfig.json"
