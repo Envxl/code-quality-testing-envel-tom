@@ -4,9 +4,10 @@
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
-    "test": "react-scripts test --watchAll=false --coverage --passWithNoTests",
+    "test": "react-scripts test --runInBand --watchAll=false --coverage --passWithNoTests",
     "test:watch": "react-scripts test",
-    "lint": "echo \"No lint specified\" && exit 0"
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
     "axios": "^1.12.2",
@@ -20,8 +21,8 @@
   },
   "jest": {
     "collectCoverageFrom": [
-      "src/**/*.{js,jsx}",
-      "!src/index.js"
+      "src/**/*.{ts,tsx}",
+      "!src/index.ts"
     ],
     "coverageReporters": [
       "text",
@@ -47,5 +48,10 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.14",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7"
   }
 }
