@@ -41,7 +41,7 @@
     "*.{js,jsx,ts,tsx}": [
       "npx eslint --fix",
       "npx prettier --write",
-      "npm run test -- --findRelatedTests --bail --passWithNoTests --watchAll=false"
+      "npm run test -- -- --findRelatedTests --bail --passWithNoTests --watchAll=false --coverage=false"
     ],
     "*.{json,md,yml,yaml}": [
       "npx prettier --write"
