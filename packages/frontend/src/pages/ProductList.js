@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 
-import { getProducts } from '../services/api';
+import { useProductStore } from '../store/productStore';
 
 const BTN_PRIMARY =
   'inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-transparent bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors duration-150 hover:bg-blue-700 hover:text-white hover:no-underline dark:bg-blue-600 dark:text-white dark:hover:bg-blue-500 dark:hover:text-white';
@@ -40,30 +40,17 @@ const levenshteinDistance = (source, target) => {
 };
 
 const ProductList = () => {
-  const [products, setProducts] = useState([]);
-  const [error, setError] = useState(null);
-  const [searchTerm, setSearchTerm] = useState('');
-  const [priceFilter, setPriceFilter] = useState('');
-  const [stockFilter, setStockFilter] = useState('');
+  const error = useProductStore((state) => state.error);
+  const fetchProducts = useProductStore((state) => state.fetchProducts);
+  const filters = useProductStore((state) => state.filters);
+  const products = useProductStore((state) => state.products);
+  const setFilters = useProductStore((state) => state.setFilters);
+
+  const { priceFilter, searchTerm, stockFilter } = filters;
 
   useEffect(() => {
-    const fetchProducts = async () => {
-      try {
-        const data = await getProducts();
-        const processedData = data.map((item) => ({
-          ...item,
-          priceCategory: item.price < 50 ? 'cheap' : item.price < 100 ? 'medium' : 'expensive',
-          searchableText: `${item.name.toLowerCase()} ${item.price} ${item.stock}`,
-          stockStatus: item.stock === 0 ? 'out' : item.stock < 10 ? 'low' : 'available'
-        }));
-        setProducts(processedData);
-      } catch (error_) {
-        setError('Failed to load products');
-        console.error(error_);
-      }
-    };
     fetchProducts();
-  }, []);
+  }, [fetchProducts]);
 
   const filteredProducts = useMemo(() => {
     const searchFiltered = products.filter((product) => {
@@ -128,9 +115,9 @@ const ProductList = () => {
     <div>
       <div
         className="
-        mb-6 flex flex-wrap items-center justify-between gap-3
-        [&_h2]:mb-0
-      "
+          mb-6 flex flex-wrap items-center justify-between gap-3
+          [&_h2]:mb-0
+        "
       >
         <h2>Products</h2>
         <Link className={BTN_PRIMARY} to="/add-product">
@@ -140,16 +127,16 @@ const ProductList = () => {
 
       <div
         className="
-        mb-6 flex flex-col gap-3
-        md:flex-row md:items-center
-      "
+          mb-6 flex flex-col gap-3
+          md:flex-row md:items-center
+        "
       >
         <input
           className={`
             ${FORM_INPUT}
             md:flex-[2]
           `}
-          onChange={(event) => setSearchTerm(event.target.value)}
+          onChange={(event) => setFilters({ searchTerm: event.target.value })}
           placeholder="Search products..."
           type="text"
           value={searchTerm}
@@ -160,7 +147,7 @@ const ProductList = () => {
             ${FORM_INPUT}
             md:flex-1
           `}
-          onChange={(event) => setPriceFilter(event.target.value)}
+          onChange={(event) => setFilters({ priceFilter: event.target.value })}
           value={priceFilter}
         >
           <option value="">All Prices</option>
@@ -174,7 +161,7 @@ const ProductList = () => {
             ${FORM_INPUT}
             md:flex-1
           `}
-          onChange={(event) => setStockFilter(event.target.value)}
+          onChange={(event) => setFilters({ stockFilter: event.target.value })}
           value={stockFilter}
         >
           <option value="">All Stock</option>
@@ -187,10 +174,10 @@ const ProductList = () => {
       {error && (
         <div
           className="
-          mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm
-          text-red-600
-          dark:border-red-900/50 dark:bg-red-950/50 dark:text-red-400
-        "
+            mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm
+            text-red-600
+            dark:border-red-900/50 dark:bg-red-950/50 dark:text-red-400
+          "
         >
           {error}
         </div>
@@ -198,10 +185,10 @@ const ProductList = () => {
 
       <div
         className="
-        grid grid-cols-1 gap-4
-        sm:grid-cols-2
-        lg:grid-cols-3 lg:gap-6
-      "
+          grid grid-cols-1 gap-4
+          sm:grid-cols-2
+          lg:grid-cols-3 lg:gap-6
+        "
       >
         {filteredProducts.map((product) => (
           <div
@@ -217,9 +204,9 @@ const ProductList = () => {
             <p className="mb-2 font-medium">Price: ${product.price}</p>
             <span
               className={`
-              ${BADGE}
-              ${product.stock > 0 ? BADGE_SUCCESS : BADGE_DANGER}
-            `}
+                ${BADGE}
+                ${product.stock > 0 ? BADGE_SUCCESS : BADGE_DANGER}
+              `}
             >
               Stock: {product.stock}
             </span>
