@@ -1,4 +1,3 @@
-import React from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import Navigation from './Navigation';
 import LoadingSpinner from './LoadingSpinner';

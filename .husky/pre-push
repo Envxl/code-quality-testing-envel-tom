@@ -1,1 +1,1 @@
-CI=true npm run test:ci --workspaces --if-present
+CI=true npm run test --workspaces --if-present

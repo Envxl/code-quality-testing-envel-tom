@@ -106,3 +106,59 @@ test('product controllers create, retrieve, update, and enrich products', async 
   products.updateStock({ params: { id: 5 }, body: { stock: 3 } }, updated);
   expect(updated.json).toHaveBeenCalledWith({ success: true });
 });
+
+test('controllers expose database and validation errors', async () => {
+  const createError = response();
+  db.getDb.mockReturnValue({ run: jest.fn((sql, params, callback) => callback(new Error('insert failed'))) });
+  products.createProduct({ body: { name: 'Keyboard', price: 75, stock: 10 } }, createError);
+  expect(createError.status).toHaveBeenCalledWith(500);
+
+  const getError = response();
+  db.getDb.mockReturnValue({ get: jest.fn((sql, params, callback) => callback(new Error('select failed'))) });
+  products.getProduct({ params: { id: '5' } }, getError);
+  expect(getError.status).toHaveBeenCalledWith(400);
+
+  const missingProduct = response();
+  db.getDb.mockReturnValue({ get: jest.fn((sql, params, callback) => callback(null, undefined)) });
+  products.getProduct({ params: { id: '5' } }, missingProduct);
+  expect(missingProduct.json).toHaveBeenCalledWith({ message: 'success', data: undefined });
+
+  const allError = response();
+  db.getDb.mockReturnValue({ all: jest.fn((sql, params, callback) => callback(new Error('list failed'))) });
+  products.getAllProducts({}, allError);
+  expect(allError.status).toHaveBeenCalledWith(400);
+
+  const updateError = response();
+  db.getDb.mockReturnValue({ run: jest.fn((sql, params, callback) => callback(new Error('update failed'))) });
+  products.updateStock({ params: { id: '5' }, body: { stock: 3 } }, updateError);
+  expect(updateError.status).toHaveBeenCalledWith(500);
+
+  const missingUpdate = response();
+  db.getDb.mockReturnValue({ run: jest.fn((sql, params, callback) => callback.call({ changes: 0 }, null)) });
+  products.updateStock({ params: { id: '5' }, body: { stock: 3 } }, missingUpdate);
+  expect(missingUpdate.status).toHaveBeenCalledWith(404);
+
+  const loginError = response();
+  db.getDb.mockReturnValue({ get: jest.fn((sql, params, callback) => callback(new Error('login failed'))) });
+  users.loginUser({ body: { username: 'ada', password: 'Password1' } }, loginError);
+  expect(loginError.status).toHaveBeenCalledWith(500);
+
+  const invalidPassword = response();
+  db.getDb.mockReturnValue({
+    get: jest.fn((sql, params, callback) =>
+      callback(null, { id: 2, username: 'ada', password: 'different', firstname: 'Ada', lastname: 'Lovelace' })
+    )
+  });
+  users.loginUser({ body: { username: 'ada', password: 'Password1' } }, invalidPassword);
+  expect(invalidPassword.status).toHaveBeenCalledWith(401);
+
+  const usersError = response();
+  db.getDb.mockReturnValue({ all: jest.fn((sql, params, callback) => callback(new Error('users failed'))) });
+  users.getAllUsers({}, usersError);
+  expect(usersError.status).toHaveBeenCalledWith(500);
+
+  const similarError = response();
+  db.getDb.mockReturnValue({ all: jest.fn((sql, params, callback) => callback(new Error('similarity failed'))) });
+  users.findSimilarUsernames({}, similarError);
+  expect(similarError.status).toHaveBeenCalledWith(500);
+});

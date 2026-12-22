@@ -23,7 +23,10 @@
   "jest": {
     "collectCoverageFrom": [
       "src/**/*.{ts,tsx}",
-      "!src/index.ts"
+      "!src/index.tsx",
+      "!src/types.ts",
+      "!src/types/**",
+      "!src/testUtils.ts"
     ],
     "coverageReporters": [
       "text",
