@@ -2,6 +2,7 @@ import js from "@eslint/js";
 import typescriptEslint from "@typescript-eslint/eslint-plugin";
 import typescriptParser from "@typescript-eslint/parser";
 import prettier from "eslint-config-prettier";
+import betterTailwind from "eslint-plugin-better-tailwindcss";
 import jsxA11y from "eslint-plugin-jsx-a11y-x";
 import pluginN from "eslint-plugin-n";
 import perfectionist from "eslint-plugin-perfectionist";
@@ -77,6 +78,21 @@ export default defineConfig([
       },
     },
     plugins: { "@typescript-eslint": typescriptEslint },
+  },
+
+  // Tailwind : tri des classes et détection des erreurs
+  {
+    files: ["packages/frontend/**/*.{js,jsx,ts,tsx}"],
+    plugins: { "better-tailwindcss": betterTailwind },
+    rules: {
+      ...betterTailwind.configs["recommended-error"].rules,
+      "better-tailwindcss/no-unknown-classes": "off",
+    },
+    settings: {
+      "better-tailwindcss": {
+        tailwindConfig: "packages/frontend/tailwind.config.js",
+      },
+    },
   },
 
   // Globals Jest pour les tests et mocks
