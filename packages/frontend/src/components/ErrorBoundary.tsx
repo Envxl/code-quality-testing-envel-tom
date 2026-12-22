@@ -28,16 +28,16 @@ export default class ErrorBoundary extends React.Component<ErrorBoundaryProperti
       return (
         <div
           className="
-          m-5 rounded border border-red-300 bg-red-50 p-5
-          dark:border-red-800 dark:bg-red-950
-        "
+            m-5 rounded border border-red-300 bg-red-50 p-5
+            dark:border-red-800 dark:bg-red-950
+          "
         >
           <h2>Something went wrong!</h2>
           <pre
             className="
-            whitespace-pre-wrap text-red-700
-            dark:text-red-200
-          "
+              whitespace-pre-wrap text-red-700
+              dark:text-red-200
+            "
           >
             {this.state.error && this.state.error.toString()}
           </pre>

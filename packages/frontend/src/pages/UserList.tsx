@@ -183,10 +183,10 @@ const UserList = () => {
 
       <div
         className="
-        grid gap-3
-        sm:grid-cols-2
-        lg:grid-cols-4
-      "
+          grid gap-3
+          sm:grid-cols-2
+          lg:grid-cols-4
+        "
       >
         <input
           onChange={(e: ChangeEvent<HTMLInputElement>) => setSearchTerm(e.target.value)}
@@ -249,9 +249,9 @@ const UserList = () => {
       {error && (
         <div
           className="
-        rounded bg-red-50 p-3 text-red-700
-        dark:bg-red-950 dark:text-red-200
-      "
+            rounded bg-red-50 p-3 text-red-700
+            dark:bg-red-950 dark:text-red-200
+          "
         >
           {error}
         </div>
@@ -274,18 +274,18 @@ const UserList = () => {
               </h3>
               <p
                 className="
-                text-slate-600
-                dark:text-slate-300
-              "
+                  text-slate-600
+                  dark:text-slate-300
+                "
               >
                 @{user.username}
               </p>
             </div>
             <div
               className="
-              rounded bg-blue-50 px-3 py-2 text-sm text-blue-800
-              dark:bg-blue-950 dark:text-blue-200
-            "
+                rounded bg-blue-50 px-3 py-2 text-sm text-blue-800
+                dark:bg-blue-950 dark:text-blue-200
+              "
             >
               Joined: {new Date(user.created_at).toLocaleDateString()}
             </div>
@@ -296,9 +296,9 @@ const UserList = () => {
       {filteredUsers.length === 0 && (
         <p
           className="
-          text-center text-slate-600
-          dark:text-slate-300
-        "
+            text-center text-slate-600
+            dark:text-slate-300
+          "
         >
           No users found matching your criteria
         </p>

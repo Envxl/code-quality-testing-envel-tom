@@ -127,9 +127,9 @@ const ProductList = () => {
     <div className="space-y-5">
       <div
         className="
-        flex flex-col items-start justify-between gap-3
-        sm:flex-row sm:items-center
-      "
+          flex flex-col items-start justify-between gap-3
+          sm:flex-row sm:items-center
+        "
       >
         <h2>Products</h2>
         <Link
@@ -145,10 +145,10 @@ const ProductList = () => {
 
       <div
         className="
-        grid gap-3
-        sm:grid-cols-2
-        lg:grid-cols-3
-      "
+          grid gap-3
+          sm:grid-cols-2
+          lg:grid-cols-3
+        "
       >
         <input
           onChange={(e: ChangeEvent<HTMLInputElement>) => setSearchTerm(e.target.value)}
@@ -199,9 +199,9 @@ const ProductList = () => {
       {error && (
         <div
           className="
-        rounded bg-red-50 p-3 text-red-700
-        dark:bg-red-950 dark:text-red-200
-      "
+            rounded bg-red-50 p-3 text-red-700
+            dark:bg-red-950 dark:text-red-200
+          "
         >
           {error}
         </div>
@@ -209,10 +209,10 @@ const ProductList = () => {
 
       <div
         className="
-        grid gap-4
-        sm:grid-cols-2
-        xl:grid-cols-3
-      "
+          grid gap-4
+          sm:grid-cols-2
+          xl:grid-cols-3
+        "
       >
         {filteredProducts.map((product) => (
           <div
@@ -225,9 +225,9 @@ const ProductList = () => {
             <h3>{product.name}</h3>
             <p
               className="
-              text-slate-600
-              dark:text-slate-300
-            "
+                text-slate-600
+                dark:text-slate-300
+              "
             >
               Price: ${product.price}
             </p>
@@ -235,13 +235,13 @@ const ProductList = () => {
               className={
                 product.stock > 0
                   ? `
-                  text-emerald-600
-                  dark:text-emerald-400
-                `
+                    text-emerald-600
+                    dark:text-emerald-400
+                  `
                   : `
-                  text-red-600
-                  dark:text-red-400
-                `
+                    text-red-600
+                    dark:text-red-400
+                  `
               }
             >
               Stock: {product.stock}
@@ -253,9 +253,9 @@ const ProductList = () => {
       {filteredProducts.length === 0 && (
         <p
           className="
-          text-center text-slate-600
-          dark:text-slate-300
-        "
+            text-center text-slate-600
+            dark:text-slate-300
+          "
         >
           No products found matching your criteria
         </p>

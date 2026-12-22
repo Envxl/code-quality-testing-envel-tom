@@ -58,9 +58,9 @@ const Navigation = ({ onLogout }: NavigationProperties) => {
       </div>
       <div
         className="
-        flex items-center gap-3
-        sm:gap-5
-      "
+          flex items-center gap-3
+          sm:gap-5
+        "
       >
         <span
           className="

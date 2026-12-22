@@ -35,18 +35,18 @@ const AddProduct = () => {
   return (
     <div
       className="
-      mx-auto max-w-md rounded-lg bg-white p-6 shadow-lg
-      dark:bg-slate-900
-    "
+        mx-auto max-w-md rounded-lg bg-white p-6 shadow-lg
+        dark:bg-slate-900
+      "
     >
       <h2 className="mb-5 text-center">Add New Product</h2>
 
       {error && (
         <div
           className="
-          mb-3 rounded bg-red-50 p-3 text-red-700
-          dark:bg-red-950 dark:text-red-200
-        "
+            mb-3 rounded bg-red-50 p-3 text-red-700
+            dark:bg-red-950 dark:text-red-200
+          "
         >
           {error}
         </div>
@@ -99,9 +99,9 @@ const AddProduct = () => {
 
         <div
           className="
-          flex flex-col gap-3
-          sm:flex-row
-        "
+            flex flex-col gap-3
+            sm:flex-row
+          "
         >
           <button
             onClick={() => navigate('/products')}
