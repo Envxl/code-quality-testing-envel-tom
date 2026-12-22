@@ -178,36 +178,37 @@ const UserList = () => {
   }, [users, searchTerm, joinedFilter, searchUsers, sortUsers]);
 
   return (
-    <div style={{ padding: '20px' }}>
-      <h2 style={{ marginBottom: '20px' }}>Users</h2>
+    <div className="space-y-5">
+      <h2>Users</h2>
 
       <div
-        style={{
-          display: 'flex',
-          gap: '10px',
-          marginBottom: '20px'
-        }}
+        className="
+          grid gap-3
+          sm:grid-cols-2
+          lg:grid-cols-4
+        "
       >
         <input
           onChange={(e: ChangeEvent<HTMLInputElement>) => setSearchTerm(e.target.value)}
           placeholder="Search users..."
-          style={{
-            border: '1px solid #ddd',
-            borderRadius: '4px',
-            flex: 1,
-            padding: '8px'
-          }}
+          className="
+            rounded border border-slate-300 bg-white px-3 py-2 text-slate-900
+            outline-none
+            focus:border-blue-500 focus:ring-2 focus:ring-blue-200
+            dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100
+          "
           type="text"
           value={searchTerm}
         />
 
         <select
           onChange={(e: ChangeEvent<HTMLSelectElement>) => setJoinedFilter(e.target.value)}
-          style={{
-            border: '1px solid #ddd',
-            borderRadius: '4px',
-            padding: '8px'
-          }}
+          className="
+            rounded border border-slate-300 bg-white px-3 py-2 text-slate-900
+            outline-none
+            focus:border-blue-500 focus:ring-2 focus:ring-blue-200
+            dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100
+          "
           value={joinedFilter}
         >
           <option value="">All Users</option>
@@ -218,11 +219,12 @@ const UserList = () => {
 
         <select
           onChange={(e: ChangeEvent<HTMLSelectElement>) => setSortField(e.target.value as SortField)}
-          style={{
-            border: '1px solid #ddd',
-            borderRadius: '4px',
-            padding: '8px'
-          }}
+          className="
+            rounded border border-slate-300 bg-white px-3 py-2 text-slate-900
+            outline-none
+            focus:border-blue-500 focus:ring-2 focus:ring-blue-200
+            dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100
+          "
           value={sortField}
         >
           <option value="name">Sort by Name</option>
@@ -232,13 +234,13 @@ const UserList = () => {
 
         <button
           onClick={() => setSortDirection((previous) => (previous === 'asc' ? 'desc' : 'asc'))}
-          style={{
-            backgroundColor: 'white',
-            border: '1px solid #ddd',
-            borderRadius: '4px',
-            cursor: 'pointer',
-            padding: '8px'
-          }}
+          className="
+            rounded border border-slate-300 bg-white px-3 py-2 text-slate-700
+            transition
+            hover:bg-slate-50
+            dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100
+            dark:hover:bg-slate-700
+          "
         >
           {sortDirection === 'asc' ? '↑' : '↓'}
         </button>
@@ -246,50 +248,44 @@ const UserList = () => {
 
       {error && (
         <div
-          style={{
-            backgroundColor: '#ffebee',
-            borderRadius: '4px',
-            color: 'red',
-            marginBottom: '20px',
-            padding: '10px'
-          }}
+          className="
+            rounded bg-red-50 p-3 text-red-700
+            dark:bg-red-950 dark:text-red-200
+          "
         >
           {error}
         </div>
       )}
 
-      <div
-        style={{
-          display: 'grid',
-          gap: '15px'
-        }}
-      >
+      <div className="grid gap-4">
         {filteredUsers.map((user) => (
           <div
             key={user.id}
-            style={{
-              alignItems: 'center',
-              backgroundColor: 'white',
-              border: '1px solid #ddd',
-              borderRadius: '8px',
-              display: 'flex',
-              justifyContent: 'space-between',
-              padding: '15px'
-            }}
+            className="
+              flex flex-col gap-3 rounded-lg border border-slate-200 bg-white
+              p-4 shadow-sm
+              dark:border-slate-700 dark:bg-slate-900
+              sm:flex-row sm:items-center sm:justify-between
+            "
           >
             <div>
-              <h3 style={{ margin: '0 0 5px 0' }}>
+              <h3>
                 {user.firstname} {user.lastname}
               </h3>
-              <p style={{ color: '#666', margin: '0' }}>@{user.username}</p>
+              <p
+                className="
+                  text-slate-600
+                  dark:text-slate-300
+                "
+              >
+                @{user.username}
+              </p>
             </div>
             <div
-              style={{
-                backgroundColor: '#e3f2fd',
-                borderRadius: '4px',
-                fontSize: '0.9em',
-                padding: '5px 10px'
-              }}
+              className="
+                rounded bg-blue-50 px-3 py-2 text-sm text-blue-800
+                dark:bg-blue-950 dark:text-blue-200
+              "
             >
               Joined: {new Date(user.created_at).toLocaleDateString()}
             </div>
@@ -298,7 +294,14 @@ const UserList = () => {
       </div>
 
       {filteredUsers.length === 0 && (
-        <p style={{ color: '#666', textAlign: 'center' }}>No users found matching your criteria</p>
+        <p
+          className="
+            text-center text-slate-600
+            dark:text-slate-300
+          "
+        >
+          No users found matching your criteria
+        </p>
       )}
     </div>
   );

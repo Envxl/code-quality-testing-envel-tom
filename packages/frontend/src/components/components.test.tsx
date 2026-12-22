@@ -14,7 +14,7 @@ afterEach(() => {
 
 test('LoadingSpinner renders a visual loading indicator', () => {
   const view = render(<LoadingSpinner />);
-  expect(view.container.querySelector('[style*="animation"]')).not.toBeNull();
+  expect(view.container.querySelector('.animate-spin')).not.toBeNull();
   view.unmount();
 });
 

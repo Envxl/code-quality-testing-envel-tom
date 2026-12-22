@@ -1,30 +1,13 @@
 const LoadingSpinner = () => {
   return (
-    <div
-      style={{
-        alignItems: 'center',
-        display: 'flex',
-        height: '100%',
-        justifyContent: 'center',
-        width: '100%'
-      }}
-    >
+    <div className="flex h-full w-full items-center justify-center" role="status" aria-label="Loading">
       <div
-        style={{
-          animation: 'spin 1s linear infinite',
-          border: '5px solid #f3f3f3',
-          borderRadius: '50%',
-          borderTop: '5px solid #3498db',
-          height: '50px',
-          width: '50px'
-        }}
+        className="
+          h-12 w-12 animate-spin rounded-full border-4 border-slate-200
+          border-t-blue-600
+          dark:border-slate-700 dark:border-t-blue-400
+        "
       ></div>
-      <style>{`
-        @keyframes spin {
-          0% { transform: rotate(0deg); }
-          100% { transform: rotate(360deg); }
-        }
-      `}</style>
     </div>
   );
 };

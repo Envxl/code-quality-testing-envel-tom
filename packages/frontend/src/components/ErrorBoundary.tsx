@@ -27,33 +27,26 @@ export default class ErrorBoundary extends React.Component<ErrorBoundaryProperti
     if (this.state.hasError) {
       return (
         <div
-          style={{
-            backgroundColor: '#ffebee',
-            border: '1px solid #ff0000',
-            borderRadius: '4px',
-            margin: '20px',
-            padding: '20px'
-          }}
+          className="
+            m-5 rounded border border-red-300 bg-red-50 p-5
+            dark:border-red-800 dark:bg-red-950
+          "
         >
           <h2>Something went wrong!</h2>
           <pre
-            style={{
-              color: '#ff0000',
-              whiteSpace: 'pre-wrap'
-            }}
+            className="
+              whitespace-pre-wrap text-red-700
+              dark:text-red-200
+            "
           >
             {this.state.error && this.state.error.toString()}
           </pre>
           <button
+            className="
+              mt-4 rounded bg-red-600 px-4 py-2 text-white
+              hover:bg-red-700
+            "
             onClick={() => location.reload()}
-            style={{
-              backgroundColor: '#f44336',
-              border: 'none',
-              borderRadius: '4px',
-              color: 'white',
-              cursor: 'pointer',
-              padding: '8px 16px'
-            }}
           >
             Reload Page
           </button>

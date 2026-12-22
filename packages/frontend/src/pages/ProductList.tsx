@@ -124,59 +124,53 @@ const ProductList = () => {
   }, [products, searchTerm, priceFilter, stockFilter]);
 
   return (
-    <div style={{ padding: '20px' }}>
+    <div className="space-y-5">
       <div
-        style={{
-          alignItems: 'center',
-          display: 'flex',
-          justifyContent: 'space-between',
-          marginBottom: '20px'
-        }}
+        className="
+          flex flex-col items-start justify-between gap-3
+          sm:flex-row sm:items-center
+        "
       >
         <h2>Products</h2>
-        <Link to="/add-product">
-          <button
-            style={{
-              backgroundColor: '#4CAF50',
-              border: 'none',
-              borderRadius: '4px',
-              color: 'white',
-              cursor: 'pointer',
-              padding: '10px 20px'
-            }}
-          >
-            Add Product
-          </button>
+        <Link
+          className="
+            rounded bg-blue-600 px-4 py-2 font-medium text-white transition
+            hover:bg-blue-700
+          "
+          to="/add-product"
+        >
+          Add Product
         </Link>
       </div>
 
       <div
-        style={{
-          display: 'flex',
-          gap: '10px',
-          marginBottom: '20px'
-        }}
+        className="
+          grid gap-3
+          sm:grid-cols-2
+          lg:grid-cols-3
+        "
       >
         <input
           onChange={(e: ChangeEvent<HTMLInputElement>) => setSearchTerm(e.target.value)}
           placeholder="Search products..."
-          style={{
-            border: '1px solid #ddd',
-            borderRadius: '4px',
-            flex: 1,
-            padding: '8px'
-          }}
+          className="
+            rounded border border-slate-300 bg-white px-3 py-2 text-slate-900
+            outline-none
+            focus:border-blue-500 focus:ring-2 focus:ring-blue-200
+            dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100
+          "
           type="text"
           value={searchTerm}
         />
 
         <select
           onChange={(e: ChangeEvent<HTMLSelectElement>) => setPriceFilter(e.target.value)}
-          style={{
-            border: '1px solid #ddd',
-            borderRadius: '4px',
-            padding: '8px'
-          }}
+          className="
+            rounded border border-slate-300 bg-white px-3 py-2 text-slate-900
+            outline-none
+            focus:border-blue-500 focus:ring-2 focus:ring-blue-200
+            dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100
+          "
           value={priceFilter}
         >
           <option value="">All Prices</option>
@@ -187,11 +181,12 @@ const ProductList = () => {
 
         <select
           onChange={(e: ChangeEvent<HTMLSelectElement>) => setStockFilter(e.target.value)}
-          style={{
-            border: '1px solid #ddd',
-            borderRadius: '4px',
-            padding: '8px'
-          }}
+          className="
+            rounded border border-slate-300 bg-white px-3 py-2 text-slate-900
+            outline-none
+            focus:border-blue-500 focus:ring-2 focus:ring-blue-200
+            dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100
+          "
           value={stockFilter}
         >
           <option value="">All Stock</option>
@@ -203,42 +198,51 @@ const ProductList = () => {
 
       {error && (
         <div
-          style={{
-            backgroundColor: '#ffebee',
-            borderRadius: '4px',
-            color: 'red',
-            marginBottom: '20px',
-            padding: '10px'
-          }}
+          className="
+            rounded bg-red-50 p-3 text-red-700
+            dark:bg-red-950 dark:text-red-200
+          "
         >
           {error}
         </div>
       )}
 
       <div
-        style={{
-          display: 'grid',
-          gap: '20px',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))'
-        }}
+        className="
+          grid gap-4
+          sm:grid-cols-2
+          xl:grid-cols-3
+        "
       >
         {filteredProducts.map((product) => (
           <div
             key={product.id}
-            style={{
-              backgroundColor: 'white',
-              border: '1px solid #ddd',
-              borderRadius: '8px',
-              padding: '15px'
-            }}
+            className="
+              rounded-lg border border-slate-200 bg-white p-4 shadow-sm
+              dark:border-slate-700 dark:bg-slate-900
+            "
           >
-            <h3 style={{ margin: '0 0 10px 0' }}>{product.name}</h3>
-            <p style={{ color: '#666', margin: '5px 0' }}>Price: ${product.price}</p>
+            <h3>{product.name}</h3>
             <p
-              style={{
-                color: product.stock > 0 ? '#4CAF50' : '#f44336',
-                margin: '5px 0'
-              }}
+              className="
+                text-slate-600
+                dark:text-slate-300
+              "
+            >
+              Price: ${product.price}
+            </p>
+            <p
+              className={
+                product.stock > 0
+                  ? `
+                    text-emerald-600
+                    dark:text-emerald-400
+                  `
+                  : `
+                    text-red-600
+                    dark:text-red-400
+                  `
+              }
             >
               Stock: {product.stock}
             </p>
@@ -247,7 +251,14 @@ const ProductList = () => {
       </div>
 
       {filteredProducts.length === 0 && (
-        <p style={{ color: '#666', textAlign: 'center' }}>No products found matching your criteria</p>
+        <p
+          className="
+            text-center text-slate-600
+            dark:text-slate-300
+          "
+        >
+          No products found matching your criteria
+        </p>
       )}
     </div>
   );
