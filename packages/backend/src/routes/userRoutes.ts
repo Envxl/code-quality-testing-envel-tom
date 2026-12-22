@@ -10,3 +10,4 @@ router.get('/users', auth, userController.getAllUsers);
 router.get('/similar-usernames', auth, userController.findSimilarUsernames);
 
 export default router;
+module.exports = router;

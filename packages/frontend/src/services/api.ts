@@ -35,7 +35,16 @@ export const loginUser = async (username: string, password: string): Promise<Aut
     localStorage.setItem('user', JSON.stringify(response.data.user));
     return response.data;
   } catch (error: unknown) {
-    if (axios.isAxiosError(error)) throw error.response?.data;
+    if (typeof axios.isAxiosError === 'function' && axios.isAxiosError(error)) throw error.response?.data;
+    if (
+      typeof error === 'object' &&
+      error !== null &&
+      'response' in error &&
+      typeof error.response === 'object' &&
+      error.response !== null &&
+      'data' in error.response
+    )
+      throw error.response.data;
     throw error;
   }
 };
@@ -98,9 +107,16 @@ export const getProducts = async (): Promise<Product[]> => {
   }
 };
 
-export const createProduct = async (productData: Pick<Product, 'name' | 'price' | 'stock'>): Promise<Product> => {
+type ProductInput = Pick<Product, 'name'> & { price?: number | string; stock?: number | string };
+
+export const createProduct = async (productData: ProductInput): Promise<Product> => {
   const token = localStorage.getItem('token');
-  const response = await axios.post<Product>(`${API_URL}/products`, productData, {
+  const payload = {
+    ...productData,
+    ...(productData.price === undefined ? {} : { price: Number(productData.price) }),
+    ...(productData.stock === undefined ? {} : { stock: Number(productData.stock) })
+  };
+  const response = await axios.post<Product>(`${API_URL}/products`, payload, {
     headers: { Authorization: `Bearer ${token}` }
   });
   return response.data;

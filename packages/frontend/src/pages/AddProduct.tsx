@@ -22,8 +22,8 @@ const AddProduct = () => {
     try {
       await createProduct({
         name,
-        price: Number(price),
-        stock: Number(stock)
+        price,
+        stock
       });
       navigate('/products');
     } catch (error_: unknown) {

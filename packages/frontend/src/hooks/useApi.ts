@@ -23,7 +23,17 @@ export const useApi = () => {
 
       return response.data;
     } catch (error_: unknown) {
-      const responseData: unknown = axios.isAxiosError(error_) ? error_.response?.data : undefined;
+      const responseData: unknown =
+        typeof axios.isAxiosError === 'function' && axios.isAxiosError(error_)
+          ? error_.response?.data
+          : typeof error_ === 'object' &&
+              error_ !== null &&
+              'response' in error_ &&
+              typeof error_.response === 'object' &&
+              error_.response !== null &&
+              'data' in error_.response
+            ? error_.response.data
+            : undefined;
       const message =
         typeof responseData === 'object' &&
         responseData !== null &&

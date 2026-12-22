@@ -16,3 +16,4 @@ router.use((error: Error, _request: Request, res: Response, next: NextFunction):
 });
 
 export default router;
+module.exports = router;

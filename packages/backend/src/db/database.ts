@@ -1,10 +1,11 @@
 import type { Database } from 'sqlite3';
-import sqlite3 from 'sqlite3';
+import * as sqlite3 from 'sqlite3';
 import fs from 'node:fs';
 import path from 'node:path';
 import initDatabase from './migrations/init';
 
 let database: Database | null = null;
+const sqlite = sqlite3.verbose();
 
 const DB_PATH = path.join(__dirname, '..', 'database.sqlite');
 
@@ -23,7 +24,7 @@ const connect = async () => {
         console.log('Files in db directory:', files.length);
       }
 
-      database = new sqlite3.Database(DB_PATH, (error: Error | null) => {
+      database = new sqlite.Database(DB_PATH, (error: Error | null) => {
         if (error) {
           console.error('Error connecting to database:', error);
           reject(error);
@@ -89,8 +90,11 @@ const closeConnection = (): Promise<void> => {
   });
 };
 
-export default {
+const databaseApi = {
   closeConnection,
   connect,
   getDb: getDatabase
 };
+
+export default databaseApi;
+module.exports = databaseApi;

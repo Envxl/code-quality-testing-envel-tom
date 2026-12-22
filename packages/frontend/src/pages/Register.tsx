@@ -20,7 +20,24 @@ const Register = () => {
       await registerUser(formData);
       navigate('/products');
     } catch (error_: unknown) {
-      const message = error_ instanceof Error ? error_.message : 'Registration failed';
+      const responseData =
+        typeof error_ === 'object' &&
+        error_ !== null &&
+        'response' in error_ &&
+        typeof error_.response === 'object' &&
+        error_.response !== null &&
+        'data' in error_.response
+          ? error_.response.data
+          : error_;
+      const message =
+        typeof responseData === 'object' &&
+        responseData !== null &&
+        'error' in responseData &&
+        typeof responseData.error === 'string'
+          ? responseData.error
+          : error_ instanceof Error
+            ? error_.message
+            : 'Registration failed';
       setError(message);
     }
   };

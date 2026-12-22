@@ -26,3 +26,4 @@ const auth = (request: Request, res: Response, next: NextFunction): void => {
 };
 
 export default auth;
+module.exports = auth;
