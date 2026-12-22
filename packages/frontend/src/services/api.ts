@@ -1,6 +1,7 @@
 import axios from 'axios';
 
 import type { Product, User } from '../types';
+import logger from '../utils/logger';
 
 const API_URL = 'http://localhost:3001/api';
 
@@ -102,7 +103,7 @@ export const getProducts = async (): Promise<Product[]> => {
 
     return processedProducts;
   } catch (error) {
-    console.error('Error fetching products:', error);
+    logger.error('Error fetching products', error);
     return [];
   }
 };
