@@ -7,6 +7,7 @@ interface StoredUser {
 import { Link, useNavigate } from 'react-router-dom';
 
 import { logout } from '../services/api';
+import ThemeToggle from './ThemeToggle';
 
 const Navigation = ({ onLogout }: NavigationProperties) => {
   const navigate = useNavigate();
@@ -29,60 +30,53 @@ const Navigation = ({ onLogout }: NavigationProperties) => {
 
   return (
     <nav
-      style={{
-        alignItems: 'center',
-        backgroundColor: '#333',
-        display: 'flex',
-        justifyContent: 'space-between',
-        marginBottom: '20px',
-        padding: '10px'
-      }}
+      className="
+        mb-5 flex items-center justify-between rounded-lg bg-slate-800 px-4 py-3
+        shadow
+        dark:bg-slate-900
+      "
     >
-      <div>
+      <div className="flex gap-5">
         <Link
-          style={{
-            color: 'white',
-            marginRight: '20px',
-            textDecoration: 'none'
-          }}
+          className="
+            text-white no-underline
+            hover:text-blue-200
+          "
           to="/users"
         >
           Users
         </Link>
         <Link
-          style={{
-            color: 'white',
-            textDecoration: 'none'
-          }}
+          className="
+            text-white no-underline
+            hover:text-blue-200
+          "
           to="/products"
         >
           Products
         </Link>
       </div>
       <div
-        style={{
-          alignItems: 'center',
-          display: 'flex'
-        }}
+        className="
+        flex items-center gap-3
+        sm:gap-5
+      "
       >
         <span
-          style={{
-            color: 'white',
-            marginRight: '20px'
-          }}
+          className="
+            hidden text-white
+            sm:inline
+          "
         >
           {greeting}
         </span>
+        <ThemeToggle />
         <button
+          className="
+            rounded bg-red-500 px-4 py-2 text-white transition
+            hover:bg-red-600
+          "
           onClick={handleLogout}
-          style={{
-            backgroundColor: '#f44336',
-            border: 'none',
-            borderRadius: '4px',
-            color: 'white',
-            cursor: 'pointer',
-            padding: '8px 16px'
-          }}
         >
           Logout
         </button>

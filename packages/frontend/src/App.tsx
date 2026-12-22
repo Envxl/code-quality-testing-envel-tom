@@ -20,11 +20,6 @@ export default function App() {
     return () => globalThis.removeEventListener('storage', handleStorageChange);
   }, []);
 
-  const theme = {
-    primary: '#333',
-    secondary: Math.random() > 0.5 ? '#f5f5f5' : '#f6f6f6'
-  };
-
   const refreshAuth = React.useCallback(() => {
     setIsAuthenticated(!!localStorage.getItem('token'));
   }, []);
@@ -32,11 +27,11 @@ export default function App() {
   return (
     <BrowserRouter>
       <div
-        className="app-container"
-        style={{
-          backgroundColor: theme.secondary,
-          padding: '20px'
-        }}
+        className="
+          min-h-screen bg-slate-50 p-5 text-slate-900 transition-colors
+          duration-200
+          dark:bg-slate-950 dark:text-slate-100
+        "
       >
         {isAuthenticated && <Navigation onLogout={refreshAuth} />}
         <Routes>

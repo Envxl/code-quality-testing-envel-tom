@@ -34,25 +34,19 @@ const AddProduct = () => {
 
   return (
     <div
-      style={{
-        borderRadius: '8px',
-        boxShadow: '0 0 10px rgba(0,0,0,0.1)',
-        margin: '0 auto',
-        maxWidth: '400px',
-        padding: '20px'
-      }}
+      className="
+      mx-auto max-w-md rounded-lg bg-white p-6 shadow-lg
+      dark:bg-slate-900
+    "
     >
-      <h2 style={{ marginBottom: '20px', textAlign: 'center' }}>Add New Product</h2>
+      <h2 className="mb-5 text-center">Add New Product</h2>
 
       {error && (
         <div
-          style={{
-            backgroundColor: '#ffebee',
-            borderRadius: '4px',
-            color: 'red',
-            marginBottom: '10px',
-            padding: '10px'
-          }}
+          className="
+          mb-3 rounded bg-red-50 p-3 text-red-700
+          dark:bg-red-950 dark:text-red-200
+        "
         >
           {error}
         </div>
@@ -62,20 +56,17 @@ const AddProduct = () => {
         onSubmit={(event) => {
           void handleSubmit(event);
         }}
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '15px'
-        }}
+        className="flex flex-col gap-4"
       >
         <input
           onChange={(e) => setName(e.target.value)}
           placeholder="Product Name"
-          style={{
-            border: '1px solid #ddd',
-            borderRadius: '4px',
-            padding: '8px'
-          }}
+          className="
+            rounded border border-slate-300 bg-white px-3 py-2 text-slate-900
+            outline-none
+            focus:border-blue-500 focus:ring-2 focus:ring-blue-200
+            dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100
+          "
           type="text"
           value={name}
         />
@@ -83,11 +74,12 @@ const AddProduct = () => {
         <input
           onChange={(e) => setPrice(e.target.value)}
           placeholder="Price"
-          style={{
-            border: '1px solid #ddd',
-            borderRadius: '4px',
-            padding: '8px'
-          }}
+          className="
+            rounded border border-slate-300 bg-white px-3 py-2 text-slate-900
+            outline-none
+            focus:border-blue-500 focus:ring-2 focus:ring-blue-200
+            dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100
+          "
           type="number"
           value={price}
         />
@@ -95,42 +87,38 @@ const AddProduct = () => {
         <input
           onChange={(e) => setStock(e.target.value)}
           placeholder="Stock"
-          style={{
-            border: '1px solid #ddd',
-            borderRadius: '4px',
-            padding: '8px'
-          }}
+          className="
+            rounded border border-slate-300 bg-white px-3 py-2 text-slate-900
+            outline-none
+            focus:border-blue-500 focus:ring-2 focus:ring-blue-200
+            dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100
+          "
           type="number"
           value={stock}
         />
 
-        <div style={{ display: 'flex', gap: '10px' }}>
+        <div
+          className="
+          flex flex-col gap-3
+          sm:flex-row
+        "
+        >
           <button
             onClick={() => navigate('/products')}
-            style={{
-              backgroundColor: '#f44336',
-              border: 'none',
-              borderRadius: '4px',
-              color: 'white',
-              cursor: 'pointer',
-              flex: 1,
-              padding: '10px'
-            }}
+            className="
+              flex-1 rounded bg-red-500 px-4 py-2 text-white transition
+              hover:bg-red-600
+            "
             type="button"
           >
             Cancel
           </button>
 
           <button
-            style={{
-              backgroundColor: '#4CAF50',
-              border: 'none',
-              borderRadius: '4px',
-              color: 'white',
-              cursor: 'pointer',
-              flex: 1,
-              padding: '10px'
-            }}
+            className="
+              flex-1 rounded bg-blue-600 px-4 py-2 text-white transition
+              hover:bg-blue-700
+            "
             type="submit"
           >
             Add Product
