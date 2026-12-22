@@ -3,6 +3,7 @@ import type { ErrorInfo, ReactNode } from 'react';
 
 interface ErrorBoundaryProperties {
   children: ReactNode;
+  fallback?: ReactNode;
 }
 interface ErrorBoundaryState {
   error: Error | null;
@@ -20,35 +21,40 @@ export default class ErrorBoundary extends React.Component<ErrorBoundaryProperti
   }
 
   override componentDidCatch(error: Error, errorInfo: ErrorInfo): void {
-    console.log('Error caught:', error, errorInfo);
+    console.error('ErrorBoundary caught an error:', error, errorInfo);
   }
 
   override render(): ReactNode {
     if (this.state.hasError) {
+      if (this.props.fallback) return this.props.fallback;
+
       return (
         <div
+          aria-live="assertive"
           className="
             m-5 rounded border border-red-300 bg-red-50 p-5
             dark:border-red-800 dark:bg-red-950
           "
+          role="alert"
         >
-          <h2>Something went wrong!</h2>
-          <pre
+          <h1>Une erreur est survenue</h1>
+          <p
             className="
-              whitespace-pre-wrap text-red-700
+              mt-2 text-red-700
               dark:text-red-200
             "
           >
-            {this.state.error && this.state.error.toString()}
-          </pre>
+            L'application n'a pas pu afficher cette page. Rechargez-la pour réessayer.
+          </p>
           <button
             className="
               mt-4 rounded bg-red-600 px-4 py-2 text-white
               hover:bg-red-700
             "
-            onClick={() => location.reload()}
+            onClick={() => window.location.reload()}
+            type="button"
           >
-            Reload Page
+            Recharger la page
           </button>
         </div>
       );
