@@ -49,8 +49,28 @@ test('ErrorBoundary displays a recovery view after a child error', () => {
     </ErrorBoundary>
   );
 
-  expect(view.container.textContent).toContain('Something went wrong!');
-  expect(view.container.textContent).toContain('broken component');
+  expect(view.container.querySelector('[role="alert"]')).not.toBeNull();
+  expect(view.container.textContent).toContain('Une erreur est survenue');
+  expect(view.container.textContent).toContain('Recharger la page');
+  expect(view.container.textContent).not.toContain('broken component');
+  expect(console.error).toHaveBeenCalledWith('ErrorBoundary caught an error:', expect.any(Error), expect.any(Object));
+  console.error = originalError;
+  view.unmount();
+});
+
+test('ErrorBoundary can render a custom fallback', () => {
+  const originalError = console.error;
+  console.error = jest.fn();
+  const Broken = () => {
+    throw new Error('broken component');
+  };
+  const view = render(
+    <ErrorBoundary fallback={<p>Custom fallback</p>}>
+      <Broken />
+    </ErrorBoundary>
+  );
+
+  expect(view.container.textContent).toBe('Custom fallback');
   console.error = originalError;
   view.unmount();
 });
