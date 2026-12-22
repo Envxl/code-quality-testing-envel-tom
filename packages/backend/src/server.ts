@@ -3,6 +3,7 @@ import cors from 'cors';
 import crypto from 'node:crypto';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import database from './db/database';
+import { validateEnvironment } from './config/environment';
 import productRoutes from './routes/productRoutes';
 import userRoutes from './routes/userRoutes';
 import logger from './utils/logger';
@@ -61,15 +62,14 @@ process.on('unhandledRejection', (error) => {
   process.exit(1);
 });
 
-const port = process.env.PORT || 3001;
-
 // Start server only after the database is connected
 const startServer = async () => {
   try {
+    const config = validateEnvironment();
     await database.connect();
 
-    const server = app.listen(port, () => {
-      logger.info('Server is running', { port });
+    const server = app.listen(config.port, () => {
+      logger.info('Server is running', { port: config.port });
     });
 
     server.on('error', (error: Error) => {
