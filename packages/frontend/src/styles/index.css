@@ -32,7 +32,7 @@
     font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.25rem);
   }
 
- p {
+  p {
     @apply mb-4 text-slate-600 dark:text-slate-300;
   }
 
