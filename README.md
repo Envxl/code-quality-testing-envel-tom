@@ -130,7 +130,7 @@ Remember to make Prettier and ESLint work together!
 - [ ] Add ESLint plugins for TypeScript
 - [ ] Add proper error boundaries in React
 - [ ] Implement proper state management (Redux Toolkit or Zustand)
-- [ ] Add a proper logging system
+- [x] Add a proper logging system
 - [ ] Implement proper environment variable handling
 
 ### 3. Additional Features
@@ -162,6 +162,18 @@ npm run format
 # Build project
 npm run build
 ```
+
+## Logging
+
+The backend emits structured JSON logs with an ISO timestamp, severity, service name and context. Request logs include a unique `X-Request-Id`, duration and HTTP status. Sensitive fields such as passwords, tokens and authorization headers are redacted.
+
+Set `LOG_LEVEL` to `debug`, `info`, `warn` or `error` to control backend verbosity. The default is `info`:
+
+```bash
+LOG_LEVEL=debug npm run start --workspace=backend
+```
+
+The frontend exposes the same `debug`, `info`, `warn` and `error` logger API; debug messages are shown only during development.
 
 ## Notes
 
