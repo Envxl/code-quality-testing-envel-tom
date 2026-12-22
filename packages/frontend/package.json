@@ -1,54 +1,64 @@
 {
-    "name": "frontend",
-    "version": "1.0.0",
-    "scripts": {
-        "start": "react-scripts start",
-        "build": "react-scripts build",
-        "test": "react-scripts test --watchAll=false --coverage --passWithNoTests",
-        "test:watch": "react-scripts test",
-        "lint": "echo \"No lint specified\" && exit 0"
-    },
-    "dependencies": {
-        "axios": "^1.12.2",
-        "lodash": "^4.17.21",
-        "moment": "^2.30.1",
-        "react": "^18.3.1",
-        "react-dom": "^18.3.1",
-        "react-router-dom": "^6.30.1",
-        "react-scripts": "^5.0.1",
-        "web-vitals": "^5.1.0"
-    },
-    "jest": {
-        "collectCoverageFrom": [
-            "src/**/*.{js,jsx}",
-            "!src/index.js"
-        ],
-        "coverageReporters": [
-            "text",
-            "lcov"
-        ],
-        "coverageThreshold": {
-            "global": {
-                "statements": 80,
-                "branches": 60,
-                "functions": 70,
-                "lines": 80
-            }
-        }
-    },
-    "browserslist": {
-        "production": [
-            ">0.2%",
-            "not dead",
-            "not op_mini all"
-        ],
-        "development": [
-            "last 1 chrome version",
-            "last 1 firefox version",
-            "last 1 safari version"
-        ]
-    },
-    "devDependencies": {
-        "tailwindcss": "^3.4.19"
+  "name": "frontend",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test --runInBand --watchAll=false --coverage --passWithNoTests",
+    "test:ci": "react-scripts test --runInBand --watchAll=false --passWithNoTests",
+    "test:watch": "react-scripts test",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "axios": "^1.12.2",
+    "lodash": "^4.17.21",
+    "moment": "^2.30.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.1",
+    "react-scripts": "^5.0.1",
+    "web-vitals": "^5.1.0",
+    "zustand": "^5.1.1"
+  },
+  "jest": {
+    "collectCoverageFrom": [
+      "src/**/*.{ts,tsx}",
+      "!src/index.tsx",
+      "!src/types.ts",
+      "!src/types/**",
+      "!src/testUtils.ts"
+    ],
+    "coverageReporters": [
+      "text",
+      "lcov"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "statements": 80,
+        "branches": 60,
+        "functions": 70,
+        "lines": 80
+      }
     }
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.14",
+    "@types/lodash": "^4.17.28",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "tailwindcss": "^3.4.19"
+  }
 }

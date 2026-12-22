@@ -9,14 +9,21 @@
     "start": "concurrently \"npm run start --workspace=backend\" \"npm run start --workspace=frontend\"",
     "dev": "concurrently \"npm run dev --workspace=backend\" \"npm run start --workspace=frontend\"",
     "test": "npm run test --workspaces --if-present",
+    "test:ci": "npm run test:ci --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "prepare": "husky"
+    "prepare": "husky",
+    "start:lighthouse": "npm run start --workspace=frontend",
+    "build:lighthouse": "npm run build --workspace=frontend && node scripts/serve-frontend.mjs",
+    "lighthouse": "lhci collect --config=lighthouserc.json && lhci assert --config=lighthouserc.json"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@typescript-eslint/eslint-plugin": "^8.72.2",
+    "@typescript-eslint/parser": "^8.72.2",
     "concurrently": "^10.0.5",
     "eslint": "^10.12.0",
     "eslint-config-prettier": "^10.1.8",
@@ -30,7 +37,10 @@
     "globals": "^17.13.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.0",
-    "prettier": "^3.9.9"
+    "prettier": "^3.9.9",
+    "ts-jest": "^29.2.5",
+    "typescript": "^5.9.3",
+    "@lhci/cli": "^0.15.1"
   },
   "overrides": {
     "eslint-plugin-react": {
