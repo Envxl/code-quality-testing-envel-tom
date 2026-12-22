@@ -1,22 +1,31 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import type { FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 import { loginUser } from '../services/api';
 
-const Login = ({ onLogin }) => {
+interface LoginProperties {
+  onLogin: () => void;
+}
+
+const Login = ({ onLogin }: LoginProperties) => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const navigate = useNavigate();
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     try {
       await loginUser(username, password);
       onLogin();
       navigate('/products');
-    } catch (error_) {
-      setError(error_.error || 'An error occurred');
+    } catch (error_: unknown) {
+      setError(
+        typeof error_ === 'object' && error_ !== null && 'error' in error_ && typeof error_.error === 'string'
+          ? error_.error
+          : 'An error occurred'
+      );
     }
   };
 
@@ -45,7 +54,9 @@ const Login = ({ onLogin }) => {
         </div>
       )}
       <form
-        onSubmit={handleSubmit}
+        onSubmit={(event) => {
+          void handleSubmit(event);
+        }}
         style={{
           display: 'flex',
           flexDirection: 'column',

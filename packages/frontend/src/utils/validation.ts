@@ -70,7 +70,7 @@ export const validateProduct = (product: Partial<Product>): ProductValidation =>
     errors.price = 'Valid price is required';
   }
 
-  if (product.price < 0) {
+  if (typeof product.price === 'number' && product.price < 0) {
     isValid = false;
     errors.price = 'Price must be positive';
   }
@@ -80,9 +80,10 @@ export const validateProduct = (product: Partial<Product>): ProductValidation =>
     errors.stock = ['Stock must be a number'];
   }
 
-  if (product.stock < 0) {
-    if (!errors.stock) errors.stock = [];
-    errors.stock.push('Stock cannot be negative');
+  if (typeof product.stock === 'number' && product.stock < 0) {
+    const stockErrors = Array.isArray(errors.stock) ? errors.stock : [];
+    stockErrors.push('Stock cannot be negative');
+    errors.stock = stockErrors;
   }
 
   return { errors, valid: isValid };

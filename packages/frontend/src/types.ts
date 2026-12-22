@@ -1,14 +1,14 @@
 export interface User {
-  id?: number;
-  firstname?: string;
-  lastname?: string;
+  id: number;
+  firstname: string;
+  lastname: string;
   username: string;
   password?: string;
-  created_at?: string;
+  created_at: string;
 }
 
 export interface Product {
-  id?: number;
+  id: number;
   name: string;
   price: number;
   stock: number;

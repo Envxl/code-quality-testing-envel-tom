@@ -30,18 +30,12 @@ const renderApp = () => {
 
 renderApp();
 
-if (module.hot) {
-  module.hot.accept('./App', () => {
-    renderApp();
-  });
-}
-
 window.addEventListener('error', (event) => {
   console.error('Runtime error:', event.error);
 });
 
 if (isDevelopment) {
-  const reportWebVitals = (metric) => {
+  const reportWebVitals = (metric: unknown) => {
     console.log(metric);
   };
 
@@ -53,5 +47,5 @@ if (isDevelopment) {
     onTTFB(reportWebVitals);
   };
 
-  loadWebVitals();
+  void loadWebVitals();
 }

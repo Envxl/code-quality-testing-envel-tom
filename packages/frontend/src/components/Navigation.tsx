@@ -1,12 +1,18 @@
-import React from 'react';
+interface NavigationProperties {
+  onLogout: () => void;
+}
+interface StoredUser {
+  firstname?: string;
+}
 import { Link, useNavigate } from 'react-router-dom';
 
 import { logout } from '../services/api';
 
-const Navigation = ({ onLogout }) => {
+const Navigation = ({ onLogout }: NavigationProperties) => {
   const navigate = useNavigate();
 
-  const user = JSON.parse(localStorage.getItem('user') || '{}');
+  const storedUser: unknown = JSON.parse(localStorage.getItem('user') || '{}');
+  const user: StoredUser = typeof storedUser === 'object' && storedUser !== null ? storedUser : {};
 
   const handleLogout = () => {
     logout();

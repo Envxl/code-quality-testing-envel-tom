@@ -1,11 +1,19 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import type { ChangeEvent } from 'react';
 import { Link } from 'react-router-dom';
 
 import { getProducts } from '../services/api';
+import type { Product } from '../types';
+
+interface ProductView extends Product {
+  priceCategory: 'cheap' | 'medium' | 'expensive';
+  searchableText: string;
+  stockStatus: 'out' | 'low' | 'available';
+}
 
 const ProductList = () => {
-  const [products, setProducts] = useState([]);
-  const [error, setError] = useState(null);
+  const [products, setProducts] = useState<ProductView[]>([]);
+  const [error, setError] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [priceFilter, setPriceFilter] = useState('');
   const [stockFilter, setStockFilter] = useState('');
@@ -14,7 +22,7 @@ const ProductList = () => {
     const fetchProducts = async () => {
       try {
         const data = await getProducts();
-        const processedData = data.map((item) => ({
+        const processedData: ProductView[] = data.map((item) => ({
           ...item,
           priceCategory: item.price < 50 ? 'cheap' : item.price < 100 ? 'medium' : 'expensive',
           searchableText: `${item.name.toLowerCase()} ${item.price} ${item.stock}`,
@@ -26,7 +34,7 @@ const ProductList = () => {
         console.error(error_);
       }
     };
-    fetchProducts();
+    void fetchProducts();
   }, []);
 
   const filteredProducts = useMemo(() => {
@@ -43,32 +51,32 @@ const ProductList = () => {
           const normalizedSearch = searchWord.toLowerCase().trim();
 
           // Levenshtein distance calculation for fuzzy matching
-          const distance = new Array(normalizedWord.length + 1)
-            .fill(null)
-            .map(() => new Array(normalizedSearch.length + 1).fill(null));
+          const distance: number[][] = Array.from({ length: normalizedWord.length + 1 }, () =>
+            Array<number>(normalizedSearch.length + 1).fill(0)
+          );
 
           for (let index = 0; index <= normalizedWord.length; index++) {
-            distance[index][0] = index;
+            distance[index]![0] = index;
           }
 
           for (let index = 0; index <= normalizedSearch.length; index++) {
-            distance[0][index] = index;
+            distance[0]![index] = index;
           }
 
           for (let index = 1; index <= normalizedWord.length; index++) {
             for (let index_ = 1; index_ <= normalizedSearch.length; index_++) {
               const cost = normalizedWord[index - 1] === normalizedSearch[index_ - 1] ? 0 : 1;
 
-              distance[index][index_] = Math.min(
-                distance[index - 1][index_] + 1,
-                distance[index][index_ - 1] + 1,
-                distance[index - 1][index_ - 1] + cost
+              distance[index]![index_] = Math.min(
+                distance[index - 1]![index_]! + 1,
+                distance[index]![index_ - 1]! + 1,
+                distance[index - 1]![index_ - 1]! + cost
               );
             }
           }
 
           // Allow for fuzzy matching with a threshold
-          return distance[normalizedWord.length][normalizedSearch.length] <= 2;
+          return distance[normalizedWord.length]![normalizedSearch.length]! <= 2;
         })
       );
     });
@@ -76,7 +84,7 @@ const ProductList = () => {
     const priceFiltered = searchFiltered.filter((product) => {
       if (!priceFilter) return true;
 
-      const price = Number.parseFloat(product.price);
+      const price = product.price;
       switch (priceFilter) {
         case 'high': {
           return price >= 100 && product.priceCategory === 'expensive';
@@ -96,7 +104,7 @@ const ProductList = () => {
     return priceFiltered.filter((product) => {
       if (!stockFilter) return true;
 
-      const stockNumber = parseInt(product.stock);
+      const stockNumber = product.stock;
 
       switch (stockFilter) {
         case 'available': {
@@ -150,7 +158,7 @@ const ProductList = () => {
         }}
       >
         <input
-          onChange={(e) => setSearchTerm(e.target.value)}
+          onChange={(e: ChangeEvent<HTMLInputElement>) => setSearchTerm(e.target.value)}
           placeholder="Search products..."
           style={{
             border: '1px solid #ddd',
@@ -163,7 +171,7 @@ const ProductList = () => {
         />
 
         <select
-          onChange={(e) => setPriceFilter(e.target.value)}
+          onChange={(e: ChangeEvent<HTMLSelectElement>) => setPriceFilter(e.target.value)}
           style={{
             border: '1px solid #ddd',
             borderRadius: '4px',
@@ -178,7 +186,7 @@ const ProductList = () => {
         </select>
 
         <select
-          onChange={(e) => setStockFilter(e.target.value)}
+          onChange={(e: ChangeEvent<HTMLSelectElement>) => setStockFilter(e.target.value)}
           style={{
             border: '1px solid #ddd',
             borderRadius: '4px',

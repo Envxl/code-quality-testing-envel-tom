@@ -1,7 +1,12 @@
-export {};
+import type { Database } from 'sqlite3';
+import bcrypt from 'bcryptjs';
 
-const initDatabase = (database) => {
-  return new Promise((resolve, reject) => {
+interface CountRow {
+  count: number;
+}
+
+const initDatabase = (database: Database): Promise<void> => {
+  return new Promise<void>((resolve, reject) => {
     database.serialize(() => {
       // Create Users table
       database.run(
@@ -16,7 +21,7 @@ const initDatabase = (database) => {
           updated_at DATETIME
         )
       `,
-        (error) => {
+        (error: Error | null) => {
           if (!error) {
             return;
           }
@@ -38,7 +43,7 @@ const initDatabase = (database) => {
           updated_at DATETIME
         )
       `,
-        (error) => {
+        (error: Error | null) => {
           if (!error) {
             return;
           }
@@ -49,15 +54,14 @@ const initDatabase = (database) => {
       );
 
       // Add sample data if tables are empty
-      database.get('SELECT COUNT(*) as count FROM users', [], (error, result) => {
+      database.get<CountRow>('SELECT COUNT(*) as count FROM users', [], (error: Error | null, result?: CountRow) => {
         if (error) {
           console.error('Error checking users:', error);
           reject(error);
           return;
         }
 
-        if (result.count === 0) {
-          const bcrypt = require('bcryptjs');
+        if (result?.count === 0) {
           const hashedPassword = bcrypt.hashSync('admin123', 8);
 
           database.run(
@@ -66,7 +70,7 @@ const initDatabase = (database) => {
             VALUES (?, ?, ?, ?)
           `,
             ['Admin', 'User', 'admin', hashedPassword],
-            (error) => {
+            (error: Error | null) => {
               if (!error) {
                 return;
               }
@@ -78,14 +82,14 @@ const initDatabase = (database) => {
         }
       });
 
-      database.get('SELECT COUNT(*) as count FROM products', [], (error, result) => {
+      database.get<CountRow>('SELECT COUNT(*) as count FROM products', [], (error: Error | null, result?: CountRow) => {
         if (error) {
           console.error('Error checking products:', error);
           reject(error);
           return;
         }
 
-        if (result.count === 0) {
+        if (result?.count === 0) {
           const sampleProducts = [
             ['Laptop', 999.99, 10],
             ['Smartphone', 499.99, 15],
@@ -96,7 +100,7 @@ const initDatabase = (database) => {
             database.run(
               'INSERT INTO products (name, price, stock) VALUES (?, ?, ?)',
               [name, price, stock],
-              (error) => {
+              (error: Error | null) => {
                 if (error) console.error('Error inserting product:', name, error);
               }
             );
@@ -109,4 +113,4 @@ const initDatabase = (database) => {
   });
 };
 
-module.exports = initDatabase;
+export default initDatabase;

@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import type { FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { createProduct } from '../services/api';
@@ -10,7 +11,7 @@ const AddProduct = () => {
   const [error, setError] = useState('');
   const navigate = useNavigate();
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (!name || !price || !stock) {
@@ -21,12 +22,12 @@ const AddProduct = () => {
     try {
       await createProduct({
         name,
-        price: price,
-        stock: stock
+        price: Number(price),
+        stock: Number(stock)
       });
       navigate('/products');
-    } catch (error_) {
-      setError(error_.response?.data?.error || 'Failed to create product');
+    } catch (error_: unknown) {
+      setError(error_ instanceof Error ? error_.message : 'Failed to create product');
       console.error('Error creating product:', error_);
     }
   };
@@ -58,7 +59,9 @@ const AddProduct = () => {
       )}
 
       <form
-        onSubmit={handleSubmit}
+        onSubmit={(event) => {
+          void handleSubmit(event);
+        }}
         style={{
           display: 'flex',
           flexDirection: 'column',

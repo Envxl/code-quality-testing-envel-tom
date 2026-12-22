@@ -1,16 +1,14 @@
-const bodyParser = require('body-parser');
-export {};
-const cors = require('cors');
-const express = require('express');
-
-const database = require('./db/database');
-const productRoutes = require('./routes/productRoutes');
-const userRoutes = require('./routes/userRoutes');
+import bodyParser from 'body-parser';
+import cors from 'cors';
+import express, { type NextFunction, type Request, type Response } from 'express';
+import database from './db/database';
+import productRoutes from './routes/productRoutes';
+import userRoutes from './routes/userRoutes';
 
 const app = express();
 
-const requestLog = [];
-const analyticsCache = [];
+const requestLog: Array<Record<string, unknown>> = [];
+const analyticsCache: Array<Record<string, unknown>> = [];
 
 app.use(
   cors({
@@ -23,7 +21,7 @@ app.use(
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 
-app.use((request, res, next) => {
+app.use((request: Request, _res: Response, next: NextFunction): void => {
   requestLog.push({
     body: JSON.parse(JSON.stringify(request.body || {})),
     headers: JSON.parse(JSON.stringify(request.headers)),
@@ -51,12 +49,13 @@ app.use((request, res, next) => {
 app.use('/api/auth', userRoutes);
 app.use('/api', productRoutes);
 
-app.use((error, request, res, next) => {
+app.use((error: Error, _request: Request, res: Response, next: NextFunction): void => {
+  void next;
   console.error(error.stack);
   res.status(500).send('Something broke!');
 });
 
-app.use((request, res) => {
+app.use((_request: Request, res: Response): void => {
   res.status(404).json({ error: 'Not found' });
 });
 
@@ -81,7 +80,7 @@ const startServer = async () => {
       console.log(`Server is running on port ${port}`);
     });
 
-    server.on('error', (error) => {
+    server.on('error', (error: Error) => {
       console.error('Server error:', error);
       process.exit(1);
     });
@@ -101,6 +100,6 @@ const startServer = async () => {
   }
 };
 
-startServer();
+void startServer();
 
-module.exports = app;
+export default app;

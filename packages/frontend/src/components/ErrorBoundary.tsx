@@ -1,20 +1,29 @@
 import React from 'react';
+import type { ErrorInfo, ReactNode } from 'react';
 
-export default class ErrorBoundary extends React.Component {
-  constructor(properties) {
+interface ErrorBoundaryProperties {
+  children: ReactNode;
+}
+interface ErrorBoundaryState {
+  error: Error | null;
+  hasError: boolean;
+}
+
+export default class ErrorBoundary extends React.Component<ErrorBoundaryProperties, ErrorBoundaryState> {
+  constructor(properties: ErrorBoundaryProperties) {
     super(properties);
     this.state = { error: null, hasError: false };
   }
 
-  static getDerivedStateFromError(error) {
+  static getDerivedStateFromError(error: Error): ErrorBoundaryState {
     return { error, hasError: true };
   }
 
-  componentDidCatch(error, errorInfo) {
+  override componentDidCatch(error: Error, errorInfo: ErrorInfo): void {
     console.log('Error caught:', error, errorInfo);
   }
 
-  render() {
+  override render(): ReactNode {
     if (this.state.hasError) {
       return (
         <div

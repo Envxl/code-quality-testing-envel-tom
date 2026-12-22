@@ -1,27 +1,38 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import type { ChangeEvent } from 'react';
 
 import { getUsers } from '../services/api';
+import type { User } from '../types';
+
+type SortField = 'name' | 'username' | 'joined';
+interface UserView extends User {
+  fullName: string;
+  initials: string;
+  joinedCategory: 'new' | 'recent' | 'old';
+  joinedDate: Date;
+  searchableText: string;
+}
 
 const UserList = () => {
-  const [users, setUsers] = useState([]);
-  const [error, setError] = useState(null);
+  const [users, setUsers] = useState<UserView[]>([]);
+  const [error, setError] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [joinedFilter, setJoinedFilter] = useState('');
-  const [sortField, setSortField] = useState('name');
+  const [sortField, setSortField] = useState<SortField>('name');
   const [sortDirection, setSortDirection] = useState('asc');
 
   useEffect(() => {
     const fetchUsers = async () => {
       try {
         const data = await getUsers();
-        const processedUsers = data.map((user) => ({
+        const processedUsers: UserView[] = data.map((user) => ({
           ...user,
           fullName: `${user.firstname} ${user.lastname}`,
           initials: `${user.firstname.charAt(0)}${user.lastname.charAt(0)}`,
           joinedCategory: (() => {
             const created = new Date(user.created_at);
             const now = new Date();
-            const diffTime = Math.abs(now - created);
+            const diffTime = Math.abs(now.getTime() - created.getTime());
             const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
             return diffDays < 7 ? 'new' : diffDays < 30 ? 'recent' : 'old';
           })(),
@@ -34,10 +45,10 @@ const UserList = () => {
         console.error(error_);
       }
     };
-    fetchUsers();
+    void fetchUsers();
   }, []);
 
-  const searchUsers = useCallback((user, term) => {
+  const searchUsers = useCallback((user: UserView, term: string): boolean => {
     if (!term) return true;
 
     const searchWords = term.toLowerCase().split(' ');
@@ -62,42 +73,43 @@ const UserList = () => {
           const normalizedSearchWord = word.trim().toLowerCase();
 
           if (normalizedFieldWord.includes(normalizedSearchWord)) {
-            return true * option.weight;
+            return option.weight > 0;
           }
 
-          const matrix = new Array(normalizedFieldWord.length + 1)
-            .fill(null)
-            .map(() => new Array(normalizedSearchWord.length + 1).fill(null));
+          const matrix: number[][] = Array.from({ length: normalizedFieldWord.length + 1 }, () =>
+            Array<number>(normalizedSearchWord.length + 1).fill(0)
+          );
 
           for (let index = 0; index <= normalizedFieldWord.length; index++) {
-            matrix[index][0] = index;
+            matrix[index]![0] = index;
           }
           for (let index = 0; index <= normalizedSearchWord.length; index++) {
-            matrix[0][index] = index;
+            matrix[0]![index] = index;
           }
 
           for (let index = 1; index <= normalizedFieldWord.length; index++) {
             for (let index_ = 1; index_ <= normalizedSearchWord.length; index_++) {
               const cost = normalizedFieldWord[index - 1] === normalizedSearchWord[index_ - 1] ? 0 : 1;
-              matrix[index][index_] = Math.min(
-                matrix[index - 1][index_] + 1,
-                matrix[index][index_ - 1] + 1,
-                matrix[index - 1][index_ - 1] + cost
+              matrix[index]![index_] = Math.min(
+                matrix[index - 1]![index_]! + 1,
+                matrix[index]![index_ - 1]! + 1,
+                matrix[index - 1]![index_ - 1]! + cost
               );
             }
           }
 
           const maxLength = Math.max(normalizedFieldWord.length, normalizedSearchWord.length);
           const threshold = Math.floor(maxLength * 0.3);
-          return matrix[normalizedFieldWord.length][normalizedSearchWord.length] <= threshold;
+          return matrix[normalizedFieldWord.length]![normalizedSearchWord.length]! <= threshold;
         });
       });
     });
   }, []);
 
   const sortUsers = useCallback(
-    (a, b) => {
-      let compareValueA, compareValueB;
+    (a: UserView, b: UserView): number => {
+      let compareValueA: string | number;
+      let compareValueB: string | number;
 
       switch (sortField) {
         case 'joined': {
@@ -116,8 +128,8 @@ const UserList = () => {
           break;
         }
         default: {
-          compareValueA = a[sortField];
-          compareValueB = b[sortField];
+          compareValueA = a.username;
+          compareValueB = b.username;
         }
       }
 
@@ -138,7 +150,7 @@ const UserList = () => {
         if (joinedFilter) {
           const now = new Date();
           const userDate = new Date(user.created_at);
-          const diffTime = Math.abs(now - userDate);
+          const diffTime = Math.abs(now.getTime() - userDate.getTime());
           const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 
           switch (joinedFilter) {
@@ -177,7 +189,7 @@ const UserList = () => {
         }}
       >
         <input
-          onChange={(e) => setSearchTerm(e.target.value)}
+          onChange={(e: ChangeEvent<HTMLInputElement>) => setSearchTerm(e.target.value)}
           placeholder="Search users..."
           style={{
             border: '1px solid #ddd',
@@ -190,7 +202,7 @@ const UserList = () => {
         />
 
         <select
-          onChange={(e) => setJoinedFilter(e.target.value)}
+          onChange={(e: ChangeEvent<HTMLSelectElement>) => setJoinedFilter(e.target.value)}
           style={{
             border: '1px solid #ddd',
             borderRadius: '4px',
@@ -205,7 +217,7 @@ const UserList = () => {
         </select>
 
         <select
-          onChange={(e) => setSortField(e.target.value)}
+          onChange={(e: ChangeEvent<HTMLSelectElement>) => setSortField(e.target.value as SortField)}
           style={{
             border: '1px solid #ddd',
             borderRadius: '4px',

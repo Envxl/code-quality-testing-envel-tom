@@ -1,10 +1,10 @@
-const sqlite3 = require('sqlite3').verbose();
-export {};
-const path = require('node:path');
+import type { Database } from 'sqlite3';
+import sqlite3 from 'sqlite3';
+import fs from 'node:fs';
+import path from 'node:path';
+import initDatabase from './migrations/init';
 
-const initDatabase = require('./migrations/init');
-
-let database = null;
+let database: Database | null = null;
 
 const DB_PATH = path.join(__dirname, '..', 'database.sqlite');
 
@@ -13,10 +13,8 @@ const connect = async () => {
     return database;
   }
 
-  return new Promise((resolve, reject) => {
+  return new Promise<Database>((resolve, reject) => {
     try {
-      const fs = require('node:fs');
-
       if (fs.existsSync(DB_PATH)) {
         const stats = fs.statSync(DB_PATH);
         console.log('Database file size:', stats.size, 'bytes');
@@ -25,7 +23,7 @@ const connect = async () => {
         console.log('Files in db directory:', files.length);
       }
 
-      database = new sqlite3.Database(DB_PATH, async (error) => {
+      database = new sqlite3.Database(DB_PATH, (error: Error | null) => {
         if (error) {
           console.error('Error connecting to database:', error);
           reject(error);
@@ -34,18 +32,32 @@ const connect = async () => {
 
         console.log('Connected to SQLite database');
 
+        const connectedDatabase = database;
+        if (!connectedDatabase) {
+          reject(new Error('Database connection was not initialized'));
+          return;
+        }
+
         try {
-          await initDatabase(database);
-          console.log('Database initialized');
-          resolve(database);
+          void initDatabase(connectedDatabase)
+            .then(() => {
+              console.log('Database initialized');
+              resolve(connectedDatabase);
+            })
+            .catch((initializationError: unknown) => {
+              console.error('Error initializing database:', initializationError);
+              reject(
+                initializationError instanceof Error ? initializationError : new Error(String(initializationError))
+              );
+            });
         } catch (error) {
           console.error('Error initializing database:', error);
-          reject(error);
+          reject(error instanceof Error ? error : new Error(String(error)));
         }
       });
     } catch (error) {
       console.error('Failed to create database connection:', error);
-      reject(error);
+      reject(error instanceof Error ? error : new Error(String(error)));
     }
   });
 };
@@ -58,14 +70,14 @@ const getDatabase = () => {
   return database;
 };
 
-const closeConnection = () => {
-  return new Promise((resolve, reject) => {
+const closeConnection = (): Promise<void> => {
+  return new Promise<void>((resolve, reject) => {
     if (!database) {
       resolve();
       return;
     }
 
-    database.close((error) => {
+    database.close((error: Error | null) => {
       if (error) {
         console.error('Error closing database:', error);
         reject(error);
@@ -77,7 +89,7 @@ const closeConnection = () => {
   });
 };
 
-module.exports = {
+export default {
   closeConnection,
   connect,
   getDb: getDatabase

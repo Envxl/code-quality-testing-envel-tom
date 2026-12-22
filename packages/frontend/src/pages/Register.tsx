@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import type { ChangeEvent, FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 import { registerUser } from '../services/api';
@@ -13,17 +14,18 @@ const Register = () => {
   const [error, setError] = useState('');
   const navigate = useNavigate();
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     try {
       await registerUser(formData);
       navigate('/products');
-    } catch (error_) {
-      setError(error_.response?.data?.error || 'Registration failed');
+    } catch (error_: unknown) {
+      const message = error_ instanceof Error ? error_.message : 'Registration failed';
+      setError(message);
     }
   };
 
-  const handleChange = (e) => {
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormData((previous) => ({ ...previous, [name]: value }));
   };
@@ -53,7 +55,9 @@ const Register = () => {
         </div>
       )}
       <form
-        onSubmit={handleSubmit}
+        onSubmit={(event) => {
+          void handleSubmit(event);
+        }}
         style={{
           display: 'flex',
           flexDirection: 'column',

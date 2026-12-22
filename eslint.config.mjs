@@ -1,4 +1,6 @@
 import js from "@eslint/js";
+import typescriptEslint from "@typescript-eslint/eslint-plugin";
+import typescriptParser from "@typescript-eslint/parser";
 import prettier from "eslint-config-prettier";
 import jsxA11y from "eslint-plugin-jsx-a11y-x";
 import pluginN from "eslint-plugin-n";
@@ -10,7 +12,15 @@ import { defineConfig, globalIgnores } from "eslint/config";
 import globals from "globals";
 
 export default defineConfig([
-  globalIgnores(["**/node_modules/", "**/build/", "**/dist/", "**/coverage/"]),
+  globalIgnores([
+    "**/node_modules/",
+    "**/build/",
+    "**/dist/",
+    "**/coverage/",
+    "**/*.test.{ts,tsx}",
+    "**/__mocks__/**",
+    "**/testUtils.ts"
+  ]),
 
   // Base JS + règles communes
   {
@@ -52,6 +62,21 @@ export default defineConfig([
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
     settings: { react: { version: "18" } }, // mets ta vraie version
+  },
+
+  // TypeScript avec règles nécessitant les types du projet
+  {
+    files: ["**/*.{ts,tsx}"],
+    extends: [typescriptEslint.configs["flat/recommended-type-checked"]],
+    languageOptions: {
+      parser: typescriptParser,
+      parserOptions: {
+        ecmaVersion: "latest",
+        sourceType: "module",
+        projectService: true,
+      },
+    },
+    plugins: { "@typescript-eslint": typescriptEslint },
   },
 
   // Globals Jest pour les tests et mocks
