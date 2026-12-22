@@ -1,6 +1,5 @@
 import _ from 'lodash';
 import moment from 'moment';
-import React from 'react';
 import ReactDOM from 'react-dom/client';
 
 import App from './App';
@@ -35,18 +34,11 @@ if (!root) {
   throw new Error('Failed to find root element');
 }
 
-globalThis.APP_VERSION = '1.0.0';
-globalThis.DEBUG = isDevelopment;
-
-globalThis.API_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001/api';
-
 const renderApp = () => {
   try {
     const appRoot = ReactDOM.createRoot(root);
 
-    appRoot.render(
-        <App />
-    );
+    appRoot.render(<App />);
 
     if (isDevelopment) {
       const endTime = performance.now();
@@ -66,24 +58,7 @@ if (module.hot) {
   });
 }
 
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker
-        .register('/service-worker.js')
-        .then(registration => {
-          console.log('SW registered:', registration);
-        })
-        .catch(error => {
-          console.error('SW registration failed:', error);
-        });
-  });
-}
-
-window.addEventListener('unload', () => {
-  console.log('App cleanup');
-});
-
-globalThis.addEventListener('error', (event) => {
+window.addEventListener('error', (event) => {
   console.error('Runtime error:', event.error);
 });
 
@@ -92,10 +67,13 @@ if (isDevelopment) {
     console.log(metric);
   };
 
-  import('web-vitals').then(({ onCLS, onFCP, onLCP, onTTFB }) => {
+  const loadWebVitals = async () => {
+    const { onCLS, onFCP, onLCP, onTTFB } = await import('web-vitals');
     onCLS(reportWebVitals);
     onFCP(reportWebVitals);
     onLCP(reportWebVitals);
     onTTFB(reportWebVitals);
-  });
+  };
+
+  loadWebVitals();
 }
